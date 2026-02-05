@@ -1,16 +1,15 @@
-import express from 'express';
+
+import express from "express";
 
 const app = express();
 const PORT = 8000;
 
-app.use(express.json())
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Backend server is running!");
+});
 
 app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
-
+  console.log(`Server running at http://localhost:${PORT}`);
 });
-
-app.get('/', (req, res) => {
-    res.send('This is the dashboard API!')
-});
-
